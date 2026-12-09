@@ -19,7 +19,7 @@ export const PRODUCTS: { key: ProductKey; name: string; price: number; blurb: st
   { key: "whole-filter-basic", name: "Whole Filter Testing — Basic", price: 99, blurb: "Overall air quality score and risk level by category, in plain English." },
   { key: "whole-filter-advanced", name: "Whole Filter Testing — Advanced", price: 149, blurb: "Every organism identified by name, with exact counts against normal thresholds." },
   { key: "surface-swab", name: "Surface Swab Mold Test", price: 49, blurb: "Swab any suspicious surface; we identify the exact mold species. Kit and prepaid return label included." },
-  { key: "just-for-fun-swab", name: "Just For Fun Test", price: 29, blurb: "You supply the swab and the postage, we skip the shipping — a real lab result, for curiosity (not certification)." },
+  { key: "just-for-fun-swab", name: "Just For Fun Test", price: 19, blurb: "You supply the swab and the postage, we skip the shipping — a real lab result, for curiosity (not certification)." },
   { key: "filter-dry-swab", name: FILTER_FIRST_LOOK_NAME, price: 29, blurb: "Rub a dry swab on your HVAC filter and mail it back for a first look at what your filter has been catching. Kit and prepaid return label included." },
 ];
 
