@@ -66,24 +66,9 @@ const tests = [
       "Results in 48 hours",
     ],
   },
-  {
-    badge: "NEW",
-    badgeColor: "bg-sky-600",
-    name: "Filter First Look",
-    tagline: "Swab the filter. Mail it. First look.",
-    quote: '"A quick first look at what my filter caught."',
-    image: "/images/types of filters.jpeg",
-    price: "$29",
-    shopUrl: "/order?product=filter-dry-swab",
-    linkHref: "/filter-first-look",
-    features: [
-      "Rub a dry swab on your HVAC filter",
-      "Six plain-English screens — found or not found",
-      "A screening first look — no score, no counts",
-      "Results in 48 hours",
-      "Not a certified inspection, and not the whole-filter test",
-    ],
-  },
+  // Filter First Look (filter-dry-swab) is hidden for now. To bring it back,
+  // restore this card object, the /order option in checkout.ts (HIDDEN_PRODUCT_KEYS),
+  // and remove the notFound() guard in src/app/filter-first-look/page.tsx.
   {
     badge: "JUST FOR FUN",
     badgeColor: "bg-amber-500",
@@ -93,12 +78,12 @@ const tests = [
     // Placeholder image — reusing an existing swab asset. A dedicated Just For Fun
     // graphic should replace this later.
     image: "/images/swab_on_floor.jpeg",
-    price: "$19.99",
+    price: "$19",
     shopUrl: "/just-for-fun",
     linkHref: "/just-for-fun",
     features: [
       "Self-collected — you supply the swab and postage",
-      "Launch price for the first 1,000 orders, then $29",
+      "A real lab result for just $19",
       "Identifies exact mold species",
       "Results in 48 hours",
       "Not a certified inspection — just for fun",
@@ -159,18 +144,15 @@ const faqs = [
 export default function HomePage() {
   return (
     <>
-      {/* ───── 0. BLACK FRIDAY HERO ───── */}
+      {/* ───── 0. JUST FOR FUN HERO ───── */}
       <section className="relative bg-black pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-400 rounded-full opacity-[0.07] blur-[140px]" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <span className="inline-block mb-6 px-4 py-1.5 rounded-full bg-amber-400 text-black text-sm font-outfit font-bold tracking-widest uppercase">
-            Black Friday Only
-          </span>
           <h1 className="text-4xl sm:text-5xl lg:text-7xl font-outfit font-extrabold text-white mb-6 leading-tight">
             Is It <span className="text-amber-400">Gross?</span>
           </h1>
           <p className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-            The <span className="text-amber-400 font-bold">$19.99</span> test that settles it. No kit. No pants. No excuse not to find out.
+            The <span className="text-amber-400 font-bold">$19</span> test that settles it. No kit. No pants. No excuse not to find out.
           </p>
           {/* How the self-collect mechanic actually works, right in the banner */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-2 mb-10 text-sm font-outfit font-semibold">
@@ -184,10 +166,10 @@ export default function HomePage() {
             href="/just-for-fun"
             className="inline-block bg-amber-400 text-black px-10 py-4 rounded-lg font-outfit font-bold text-lg hover:bg-amber-300 transition-all hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(251,191,36,0.4)]"
           >
-            Get the Just For Fun Test — $19.99
+            Get the Just For Fun Test — $19
           </Link>
           <p className="text-gray-500 text-xs mt-5">
-            Launch price for the first 1,000 orders. You supply the swab and postage — a real lab result in 48 hours. Self-collected screening, not a certified inspection.
+            You supply the swab and postage — a real lab result in 48 hours. Self-collected screening, not a certified inspection.
           </p>
         </div>
       </section>
