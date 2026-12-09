@@ -4,8 +4,12 @@
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/+$/, "");
 
-export type ProductKey = "whole-filter-basic" | "whole-filter-advanced" | "surface-swab" | "just-for-fun-swab";
+export type ProductKey = "whole-filter-basic" | "whole-filter-advanced" | "surface-swab" | "just-for-fun-swab" | "filter-dry-swab";
 export type Currency = "usd" | "cad";
+
+// Customer-facing name for the FDS (filter-dry-swab) product. Rename here to
+// rename it everywhere on the site.
+export const FILTER_FIRST_LOOK_NAME = "Filter First Look";
 
 // Display copy only. The amount charged ALWAYS comes from the backend's catalog;
 // `price` here is just a fallback/standard figure for first paint. The Just For
@@ -16,6 +20,7 @@ export const PRODUCTS: { key: ProductKey; name: string; price: number; blurb: st
   { key: "whole-filter-advanced", name: "Whole Filter Testing — Advanced", price: 149, blurb: "Every organism identified by name, with exact counts against normal thresholds." },
   { key: "surface-swab", name: "Surface Swab Mold Test", price: 49, blurb: "Swab any suspicious surface; we identify the exact mold species. Kit and prepaid return label included." },
   { key: "just-for-fun-swab", name: "Just For Fun Test", price: 29, blurb: "You supply the swab and the postage, we skip the shipping — a real lab result, for curiosity (not certification)." },
+  { key: "filter-dry-swab", name: FILTER_FIRST_LOOK_NAME, price: 29, blurb: "Rub a dry swab on your HVAC filter and mail it back for a first look at what your filter has been catching. Kit and prepaid return label included." },
 ];
 
 export function isProductKey(value: string | null): value is ProductKey {
