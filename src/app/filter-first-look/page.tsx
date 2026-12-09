@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import LivePrice from "@/components/LivePrice";
 import { FILTER_FIRST_LOOK_NAME } from "@/lib/checkout";
+
+// Filter First Look is hidden for now. Remove the two lines marked "HIDDEN" below
+// (the notFound() call) to bring this page back. All of its content is preserved.
 
 export const metadata: Metadata = {
   title: `${FILTER_FIRST_LOOK_NAME} — Dry Swab of Your HVAC Filter`,
@@ -26,6 +30,7 @@ const screens = [
 ];
 
 export default function FilterFirstLookPage() {
+  notFound(); // HIDDEN — remove this line to bring Filter First Look back.
   return (
     <>
       {/* HERO */}

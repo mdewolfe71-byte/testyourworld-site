@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { PRODUCTS, isProductKey, startCheckout, fetchCatalogPrices, formatPrice, type CatalogPrices, type Currency, type ProductKey } from "@/lib/checkout";
+import { PRODUCTS, VISIBLE_PRODUCTS, isVisibleProductKey, startCheckout, fetchCatalogPrices, formatPrice, type CatalogPrices, type Currency, type ProductKey } from "@/lib/checkout";
 
 // The customer supplies their own swab and postage for this one — no kit, no
 // prepaid label. That is the whole reason it's cheaper, so the form says so.
@@ -11,7 +11,9 @@ const SELF_COLLECTED: ReadonlySet<ProductKey> = new Set<ProductKey>(["just-for-f
 export default function OrderForm() {
   const params = useSearchParams();
   const fromUrl = params.get("product");
-  const [productKey, setProductKey] = useState<ProductKey>(isProductKey(fromUrl) ? fromUrl : "whole-filter-basic");
+  // Only honor the ?product= deep link if that product is currently visible, so a
+  // link to a hidden product (e.g. filter-dry-swab) falls back to the default.
+  const [productKey, setProductKey] = useState<ProductKey>(isVisibleProductKey(fromUrl) ? fromUrl : "whole-filter-basic");
   const [currency, setCurrency] = useState<Currency>("usd");
   // Arriving from the customer portal's "Order Another Test" button pre-fills the email.
   const [email, setEmail] = useState(params.get("email") ?? "");
@@ -54,7 +56,7 @@ export default function OrderForm() {
       <fieldset>
         <legend className="font-outfit font-semibold mb-3">Choose your test</legend>
         <div className="space-y-3">
-          {PRODUCTS.map((p) => (
+          {VISIBLE_PRODUCTS.map((p) => (
             <label
               key={p.key}
               className={`flex items-start gap-3 rounded-xl border-2 p-4 cursor-pointer transition-colors ${

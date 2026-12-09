@@ -5,7 +5,7 @@ import LivePrice from "@/components/LivePrice";
 export const metadata: Metadata = {
   title: "The Just For Fun Test",
   description:
-    "Is it gross? Let's find out. A self-collected mold swab test from $19.99 — you supply the swab and postage, we run it in a real lab. Results in 48 hours. For curiosity, not certification.",
+    "Is it gross? Let's find out. A self-collected mold swab test for $19 — you supply the swab and postage, we run it in a real lab. Results in 48 hours. For curiosity, not certification.",
 };
 
 const steps = [
@@ -32,14 +32,14 @@ export default function JustForFunPage() {
           <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-10">
             You know the spot. Shower corner. Under the sink. That patch in the basement you&apos;ve been side-eyeing since spring.
             We&apos;ll tell you what&apos;s actually growing there for{" "}
-            <LivePrice fallback={19.99} className="text-amber-400 font-bold" /> — here&apos;s the trick: you supply the swab,
+            <LivePrice fallback={19} className="text-amber-400 font-bold" /> — here&apos;s the trick: you supply the swab,
             we skip the shipping, and we pass the savings straight to you. Sorry, FedEx.
           </p>
           <Link
             href="/order?product=just-for-fun-swab"
             className="inline-block bg-amber-400 text-black px-10 py-4 rounded-lg font-outfit font-bold text-lg hover:bg-amber-300 transition-all hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(251,191,36,0.4)]"
           >
-            Start the Just For Fun Test — <LivePrice fallback={19.99} />
+            Start the Just For Fun Test — <LivePrice fallback={19} />
           </Link>
         </div>
       </section>
@@ -95,7 +95,7 @@ export default function JustForFunPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <div className="bg-amber-400/10 border border-amber-400/30 rounded-2xl p-7">
             <p className="text-amber-200 leading-relaxed">
-              <span className="text-white font-bold text-xl"><LivePrice fallback={19.99} /></span> for the first 1,000 orders — then it settles in at its regular price, <strong>$29</strong>. No code needed, nothing to enter, no deadline to beat. Just the first 1,000.
+              <span className="text-white font-bold text-xl"><LivePrice fallback={19} /></span> — one flat price, every order. No code needed, nothing to enter, no deadline to beat.
             </p>
           </div>
         </div>
@@ -105,7 +105,7 @@ export default function JustForFunPage() {
       <section className="py-14 bg-[#F7FAFC]">
         <div className="max-w-3xl mx-auto px-6">
           <p className="text-gray-500 text-sm leading-relaxed">
-            <strong className="text-gray-700">Fine print, said out loud:</strong> the Just For Fun Test is a separate, lower-cost product from our Surface Swab Mold Test — you supply your own swab and your own postage (a standard first-class stamp covers it), we don&apos;t mail you anything, and that&apos;s the whole discount. It&apos;s a self-collected screening sample, not a certified inspection. We test for mold and other fungi/bacteria — not viruses, germs, or cooties. Please label your sample with your order number; unlabeled samples are matched using the return address on the envelope where possible. A sample we can&apos;t match to an order will be held, not guessed. $19.99 for the first 1,000 orders, starting now; after that, $29, same test, no further discount, no end date on when that happens.
+            <strong className="text-gray-700">Fine print, said out loud:</strong> the Just For Fun Test is a separate, lower-cost product from our Surface Swab Mold Test — you supply your own swab and your own postage (a standard first-class stamp covers it), we don&apos;t mail you anything, and that&apos;s the whole discount. It&apos;s a self-collected screening sample, not a certified inspection. We test for mold and other fungi/bacteria — not viruses, germs, or cooties. Please label your sample with your order number; unlabeled samples are matched using the return address on the envelope where possible. A sample we can&apos;t match to an order will be held, not guessed. $19, one flat price on every order.
           </p>
         </div>
       </section>

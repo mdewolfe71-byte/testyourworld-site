@@ -91,7 +91,7 @@ export default function SwabTestingPage() {
           <span className="inline-block bg-amber-400 text-navy text-xs font-bold px-3 py-1 rounded-full font-outfit tracking-wide mb-4">A DIFFERENT, SEPARATE TEST</span>
           <h2 className="text-3xl lg:text-4xl font-outfit font-extrabold text-white mb-3">The Just For Fun Test 🤔</h2>
           <p className="text-gray-400 max-w-xl mx-auto mb-7">
-            Just curious about one gross spot? Our self-collected Just For Fun Test skips the kit — you supply your own swab and a stamp, we run it in the same real lab, from <strong className="text-amber-300">$19.99</strong>. It&apos;s a fun screening look, not a certified inspection.
+            Just curious about one gross spot? Our self-collected Just For Fun Test skips the kit — you supply your own swab and a stamp, we run it in the same real lab, for <strong className="text-amber-300">$19</strong>. It&apos;s a fun screening look, not a certified inspection.
           </p>
           <Link href="/just-for-fun" className="inline-block bg-amber-400 text-navy px-8 py-3.5 rounded-lg font-outfit font-bold hover:bg-amber-300 transition-all">
             Start the Just For Fun Test

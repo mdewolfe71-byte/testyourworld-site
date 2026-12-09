@@ -23,8 +23,20 @@ export const PRODUCTS: { key: ProductKey; name: string; price: number; blurb: st
   { key: "filter-dry-swab", name: FILTER_FIRST_LOOK_NAME, price: 29, blurb: "Rub a dry swab on your HVAC filter and mail it back for a first look at what your filter has been catching. Kit and prepaid return label included." },
 ];
 
+// Products kept in the catalog (so the code and type stay intact) but not shown
+// to customers on the site. To bring Filter First Look back, remove its key here
+// and restore its homepage card + its /filter-first-look page.
+export const HIDDEN_PRODUCT_KEYS: ReadonlySet<ProductKey> = new Set<ProductKey>(["filter-dry-swab"]);
+
+// Products shown to customers (order form, etc.).
+export const VISIBLE_PRODUCTS = PRODUCTS.filter((p) => !HIDDEN_PRODUCT_KEYS.has(p.key));
+
 export function isProductKey(value: string | null): value is ProductKey {
   return PRODUCTS.some((p) => p.key === value);
+}
+
+export function isVisibleProductKey(value: string | null): value is ProductKey {
+  return VISIBLE_PRODUCTS.some((p) => p.key === value);
 }
 
 // Live, display-only prices in DOLLARS, keyed by product and currency. Comes from
