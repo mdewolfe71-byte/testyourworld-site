@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Learn More",
   description: "Everything you need to know about how Test Your World compares to traditional air quality testing methods. Comparison table, audience info, and FAQ.",
+  alternates: { canonical: "/learn-more" },
 };
 
 const audiences = [
@@ -53,6 +56,7 @@ const faqs = [
 export default function LearnMorePage() {
   return (
     <>
+      <JsonLd data={faqSchema(faqs)} />
       {/* HERO */}
       <section className="relative bg-navy pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LivePrice from "@/components/LivePrice";
+import JsonLd from "@/components/JsonLd";
+import { productSchemas } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "The Just For Fun Test",
   description:
     "Is it gross? Let's find out. A self-collected mold swab test for $19 — you supply the swab and postage, we run it in a real lab. Results in 48 hours. For curiosity, not certification.",
+  alternates: { canonical: "/just-for-fun" },
 };
 
 const steps = [
@@ -15,9 +18,11 @@ const steps = [
   { n: "4", text: "Mail it to our actual real lab" },
 ];
 
-export default function JustForFunPage() {
+export default async function JustForFunPage() {
+  const products = await productSchemas([{ key: "just-for-fun-swab", path: "/just-for-fun", image: "/images/swab_on_floor.jpeg" }]);
   return (
     <>
+      {products.length > 0 && <JsonLd data={products} />}
       {/* HERO */}
       <section className="relative bg-black pt-32 pb-16 lg:pt-40 lg:pb-20 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-400 rounded-full opacity-[0.07] blur-[140px]" />

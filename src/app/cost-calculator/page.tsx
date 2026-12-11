@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Cost Calculator — What's Bad Air Really Costing You?",
   description:
     "Find out the true 5-year cost of not testing your indoor air quality. Mold, allergens, energy waste — our free calculator shows what you're really paying.",
+  alternates: { canonical: "/cost-calculator" },
 };
 
 export default function CostCalculatorPage() {

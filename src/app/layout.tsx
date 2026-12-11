@@ -3,29 +3,34 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
+import JsonLd from "@/components/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
     default: "Test Your World — Know What You're Breathing",
     template: "%s | Test Your World",
   },
+  // Fallback for any page without its own description.
   description:
-    "Your HVAC filter captures what's floating in your air. Mail it to us and we test the whole thing. Mold testing made simple — from $99, no strangers in your home.",
-  metadataBase: new URL("https://www.testyourworld.com"),
+    "Your HVAC filter captures what's floating in your air. Mail it to us and we test it for mold, allergens and particles. Results in 48 hours. No strangers in your home.",
+  metadataBase: new URL(SITE_URL),
+  // og:title / og:description (and the Twitter card's) are filled in from each
+  // page's own title and description. The share image comes from
+  // opengraph-image.tsx in this folder; a page can override it with its own.
   openGraph: {
-    title: "Test Your World — Know What You're Breathing",
-    description:
-      "Your filter knows what's in your air. We test it. Mold species identification, AI-powered analysis, results in 48 hours. From $99 USD or CAD.",
-    url: "https://www.testyourworld.com",
-    siteName: "Test Your World",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Test Your World — Know What You're Breathing",
-    description:
-      "Your filter knows what's in your air. We test it. From $99. No appointments. No strangers.",
+  },
+  // Google Search Console: set GOOGLE_SITE_VERIFICATION in Vercel to add the
+  // google-site-verification meta tag. Left out when unset.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
   },
   icons: {
     icon: [
@@ -52,6 +57,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#0B1426" />
       </head>
       <body className="font-dm-sans text-navy bg-white antialiased">
+        <JsonLd data={[organizationSchema, websiteSchema]} />
         <Header />
         <main>{children}</main>
         <Footer />

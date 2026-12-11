@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd from "@/components/JsonLd";
+import { productSchemas } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Surface Swab Testing",
   description: "See something suspicious? Swab it. Send it. Stop guessing. Identifies exact mold species from any surface. Results in 48 hours. $49 USD or CAD.",
+  alternates: { canonical: "/swab-testing" },
 };
 
 const swabSpots = [
@@ -16,9 +19,11 @@ const swabSpots = [
   { emoji: "💧", title: "After a Leak", text: "Water happened. Now something's growing. Find out what it is before it spreads.", accent: "Catch it early." },
 ];
 
-export default function SwabTestingPage() {
+export default async function SwabTestingPage() {
+  const products = await productSchemas([{ key: "surface-swab", path: "/swab-testing", image: "/images/swabcelling.webp" }]);
   return (
     <>
+      {products.length > 0 && <JsonLd data={products} />}
       {/* HERO */}
       <section className="relative bg-navy pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)", backgroundSize: "30px 30px" }} />

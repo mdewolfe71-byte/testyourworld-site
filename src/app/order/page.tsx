@@ -5,6 +5,7 @@ import OrderForm from "@/components/OrderForm";
 export const metadata: Metadata = {
   title: "Order a Test",
   description: "Order your Test Your World mold test. Whole Filter Basic $99, Advanced $149, Surface Swab $49, or the self-collected Just For Fun Test for $19 — USD or CAD. Secure checkout by Stripe.",
+  alternates: { canonical: "/order" },
 };
 
 export default function OrderPage() {

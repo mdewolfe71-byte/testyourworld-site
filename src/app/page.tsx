@@ -2,12 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import WhyCards from "@/components/WhyCards";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
+import { fetchCatalogPrices, formatPrice } from "@/lib/checkout";
 
-export const metadata: Metadata = {
-  title: "Test Your World — Know What You're Breathing",
-  description:
-    "Your HVAC filter captures what's floating in your air. Mail it to us and we test the whole thing for mold, allergens, and mystery particles. From $99. Results in 48 hours.",
-};
+// The page leads with the Just For Fun Test, so the description does too. Its
+// price comes from the live catalog; if the catalog can't be reached, the
+// description simply leaves the dollar figure out.
+export async function generateMetadata(): Promise<Metadata> {
+  const price = (await fetchCatalogPrices())["just-for-fun-swab"]?.usd;
+  const test = price ? `the ${formatPrice(price)} Just For Fun Test` : "the Just For Fun Test";
+  return {
+    title: "Test Your World — Know What You're Breathing",
+    description: `Is it gross? Find out with ${test}, or mail us your HVAC filter for a whole-home air check. Real lab results in 48 hours.`,
+    alternates: { canonical: "/" },
+  };
+}
 
 const tests = [
   {
@@ -144,13 +154,15 @@ const faqs = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqSchema(faqs)} />
       {/* ───── 0. JUST FOR FUN HERO ───── */}
       <section className="relative bg-black pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-amber-400 rounded-full opacity-[0.07] blur-[140px]" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-outfit font-extrabold text-white mb-6 leading-tight">
+          {/* Banner headline, not the page's <h1> — styled to match one. */}
+          <p className="text-4xl sm:text-5xl lg:text-7xl font-outfit font-extrabold text-white mb-6 leading-tight tracking-[-0.02em]">
             Is It <span className="text-amber-400">Gross?</span>
-          </h1>
+          </p>
           <p className="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
             The <span className="text-amber-400 font-bold">$19</span> test that settles it. No kit. No pants. No excuse not to find out.
           </p>

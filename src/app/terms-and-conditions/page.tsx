@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description: "Test Your World terms and conditions of service.",
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsPage() {

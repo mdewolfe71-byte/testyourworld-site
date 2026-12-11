@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Get in touch with Test Your World. Labs in Canton, Michigan and Windsor, Ontario. support@testyourworld.com",
+  description: "Get in touch with Test Your World. Questions about your test, your order or your results? Email support@testyourworld.com.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

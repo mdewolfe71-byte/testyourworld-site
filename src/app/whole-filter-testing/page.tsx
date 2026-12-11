@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import JsonLd from "@/components/JsonLd";
+import { productSchemas } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Whole Filter Testing",
   description:
     "Send us your used HVAC filter. We analyze the whole thing — 182+ organisms, mold, allergens and particulates. Basic $99, Advanced $149. Results in 48 hours.",
+  alternates: { canonical: "/whole-filter-testing" },
 };
 
 // Product keys match the backend catalog (testyourworld backend,
@@ -69,9 +72,14 @@ const whyWholeFilter = [
   },
 ];
 
-export default function WholeFilterTestingPage() {
+export default async function WholeFilterTestingPage() {
+  const products = await productSchemas([
+    { key: "whole-filter-basic", path: "/whole-filter-testing", image: "/images/patchonfilter.jpeg" },
+    { key: "whole-filter-advanced", path: "/whole-filter-testing", image: "/images/patchonfilter.jpeg" },
+  ]);
   return (
     <>
+      {products.length > 0 && <JsonLd data={products} />}
       {/* HERO */}
       <section className="relative bg-navy pt-32 pb-16 lg:pt-40 lg:pb-24 overflow-hidden">
         <div

@@ -48,7 +48,9 @@ export type CatalogPrices = Partial<Record<ProductKey, Record<Currency, number>>
 export async function fetchCatalogPrices(): Promise<CatalogPrices> {
   if (!API_BASE) return {};
   try {
-    const res = await fetch(`${API_BASE}/api/checkout/catalog`);
+    // On the server (schema, metadata) re-check the catalog every 5 minutes so a
+    // price change shows up without a redeploy. Browsers ignore `next`.
+    const res = await fetch(`${API_BASE}/api/checkout/catalog`, { next: { revalidate: 300 } });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !Array.isArray(data.products)) return {};
     const out: CatalogPrices = {};
