@@ -399,7 +399,7 @@ export default function WhatWeTestForPage() {
         <div className="bg-white border border-gray-200 rounded-2xl px-8 py-6">
           <p className="text-xs font-outfit font-semibold text-gray-400 uppercase tracking-widest mb-3">About Normal Thresholds</p>
           <p className="text-gray-600 text-sm leading-relaxed mb-3">
-            Thresholds shown reflect our QFF (Quantitative Filter Forensics) methodology. Because we analyze HVAC filters that collect particles over weeks or months — not a point-in-time air sample — our thresholds are calibrated to account for normal outdoor infiltration. Finding a small number of even toxic mold species is expected and does not indicate an indoor problem.
+            Thresholds shown are set for filter testing. Because we analyze HVAC filters that collect particles over weeks or months — not a point-in-time air sample — our thresholds account for normal outdoor infiltration. Finding a small number of even toxic mold species is expected and does not indicate an indoor problem.
           </p>
           <p className="text-gray-500 text-sm">
             For questions about your specific results, email{" "}

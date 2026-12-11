@@ -10,13 +10,11 @@ const reportMeta = {
   sampleId: "TYW-20260602-0X4R",
   date: "June 2, 2026",
   home: "3,000–4,000 sq ft · Single Family · 4 Occupants · Pets · HVAC",
-  zip: "48187",
   score: 82,
   scoreLabel: "Good",
   scoreSub: "Better than 68% of homes tested",
   confidence: "91%",
   nextTest: "6 months",
-  methodology: "Quantitative Filter Forensics (QFF)",
   aqi: { value: 74, label: "Good air quality" },
   pollen: [
     { type: "Grasses", level: "Moderate" },
@@ -85,7 +83,7 @@ const categories = [
     risk: "moderate",
     count: 215,
     unit: "particles",
-    summary: "Slightly elevated dust and particulate levels. Consider MERV upgrade.",
+    summary: "Slightly elevated dust and particulate levels. Consider a higher-efficiency filter.",
     species: [
       { name: "PM2.5", count: 98, max: 500, threshold: 100 },
       { name: "Dust / Soil", count: 67, max: 500, threshold: 200 },
@@ -122,7 +120,7 @@ const recommendations = [
   {
     priority: "Monitor",
     title: "Watch airborne particle levels",
-    body: "PM2.5 and dust are slightly elevated. Consider a MERV 11 or higher filter on your next replacement.",
+    body: "PM2.5 and dust are slightly elevated. Consider a higher-efficiency filter on your next replacement.",
   },
   {
     priority: "Consider",
@@ -459,9 +457,9 @@ export default function SampleReportPage() {
 
           {/* ── METHODOLOGY BOX ── */}
           <div className="border-t border-gray-100 px-8 py-6 bg-gray-50">
-            <p className="text-xs font-outfit font-semibold text-cyan uppercase tracking-widest mb-2">Understanding Your Results — QFF Methodology</p>
+            <p className="text-xs font-outfit font-semibold text-cyan uppercase tracking-widest mb-2">Understanding Your Results</p>
             <p className="text-xs text-gray-500 leading-relaxed mb-2">
-              Test Your World uses <strong className="text-navy">Quantitative Filter Forensics (QFF)</strong> — a method that analyzes HVAC filters that have been collecting particles for 30–90+ days. Unlike traditional air sampling, we do not take an outdoor control sample. Any filter in use will capture some outdoor spores that infiltrated the building.
+              Your HVAC filter has been collecting particles for 30–90+ days, so it shows a long-term picture of your home&apos;s air rather than a single moment. Any filter in use will also capture some outdoor spores that drifted into the building — that&apos;s normal.
             </p>
             <p className="text-xs text-gray-500 leading-relaxed mb-2">
               <strong className="text-navy">Background thresholds applied:</strong> Low counts of even &ldquo;dangerous&rdquo; molds like Stachybotrys (&le;10), Chaetomium (&le;15), and Fusarium (&le;20) are expected and do NOT indicate an indoor mold problem. Common outdoor molds like Cladosporium (&le;500) and Basidiospores (&le;1,000) at these levels confirm normal ventilation is working.

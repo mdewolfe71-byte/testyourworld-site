@@ -103,7 +103,7 @@ const tests = [
     badge: "FOR INSPECTORS",
     badgeColor: "bg-emerald-600",
     name: "Home Inspector",
-    tagline: "Air cassette testing. QFF-calculated results.",
+    tagline: "Air cassette testing. Lab-grade results.",
     quote: '"Give your clients data that actually means something."',
     image: "/images/Scanner.JPG",
     price: "Partner Pricing",
@@ -111,7 +111,7 @@ const tests = [
     linkHref: "/professionals",
     features: [
       "Air pump cassette sampling — Bio-Pump compatible",
-      "QFF-calculated spores/m³ results",
+      "Results in spores/m³",
       "182+ particle types analyzed",
       "Next business day turnaround",
       "Branded client reports via TYW portal",

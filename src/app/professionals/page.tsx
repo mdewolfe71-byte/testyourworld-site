@@ -11,11 +11,11 @@ const audiences = [
     badge: "AIR CASSETTE",
     badgeColor: "bg-cyan text-navy",
     who: "Licensed home inspectors and real estate professionals",
-    how: "Run an air pump cassette near the HVAC return during the inspection. Mail it in. Client gets a full QFF-calculated spores/m³ report as fast as next business day.",
+    how: "Run an air pump cassette near the HVAC return during the inspection. Mail it in. Client gets a full spores/m³ report as fast as next business day.",
     highlight: "Add lab-grade air quality to every inspection — no lab visits, no couriers.",
     features: [
       "Bio-Pump compatible cassette kits",
-      "QFF-calculated spores/m³ results",
+      "Results in spores/m³",
       "As fast as next business day",
       "Branded client reports via TYW portal",
     ],

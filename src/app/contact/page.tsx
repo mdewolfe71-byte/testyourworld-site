@@ -43,20 +43,6 @@ export default function ContactPage() {
           {/* Info */}
           <div>
             <div className="mb-8">
-              <h3 className="font-outfit font-bold text-lg mb-3">🇺🇸 U.S. Lab</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                45260 Indian Creek Drive<br />
-                Canton Township, MI 48187, USA
-              </p>
-            </div>
-            <div className="mb-8">
-              <h3 className="font-outfit font-bold text-lg mb-3">🇨🇦 Canada Lab</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                4510 Rhodes Drive Unit 505<br />
-                Windsor, ON N8W 5K5, Canada
-              </p>
-            </div>
-            <div className="mb-8">
               <h3 className="font-outfit font-bold text-lg mb-3">📧 Email</h3>
               <a href="mailto:support@testyourworld.com" className="text-cyan font-semibold hover:underline">
                 support@testyourworld.com
