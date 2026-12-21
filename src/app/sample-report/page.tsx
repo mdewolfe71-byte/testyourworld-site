@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -132,6 +133,15 @@ const recommendations = [
     title: "Retest in 6 months",
     body: "Monitor seasonal changes with a follow-up test in late fall or early winter.",
   },
+];
+
+// Optional photos the customer added when registering their sample. They print
+// on a "Sample Photos" supplemental page at the end of the report, under the
+// sample number they belong to. (Illustrations for this demo.)
+const samplePhotos = [
+  { src: "/images/sample-photos/filter-as-pulled.jpg", caption: "Filter as pulled — heavier dust in the center" },
+  { src: "/images/sample-photos/return-vent.jpg", caption: "Hallway return vent, where the filter was installed" },
+  { src: "/images/sample-photos/filter-label.jpg", caption: "Filter label — size and install date" },
 ];
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
@@ -474,6 +484,37 @@ export default function SampleReportPage() {
             <p className="text-xs text-gray-400 leading-relaxed">
               <strong>Disclaimer:</strong> This is a screening tool for informational purposes only and is not a medical test. Results are based on debris found in your filter sample and are not a substitute for professional advice. Spore calculations are estimates based on registration data. Always consult a certified mold professional for concerns about mold in your home.
             </p>
+          </div>
+
+          {/* ── SUPPLEMENTAL PAGE: SAMPLE PHOTOS ── */}
+          <div id="sample-photos" className="border-t-4 border-dashed border-gray-200 px-8 py-8 scroll-mt-28">
+            <div className="flex flex-wrap items-center gap-3 mb-1">
+              <p className="text-xs font-outfit font-semibold text-gray-400 uppercase tracking-widest">Supplemental Page</p>
+              <span className="text-[10px] font-outfit font-bold uppercase tracking-wider bg-cyan/15 text-navy px-2 py-0.5 rounded-full border border-cyan/40">New</span>
+            </div>
+            <h2 className="text-xl font-outfit font-bold text-navy">Sample Photos</h2>
+            <p className="text-sm text-gray-500 mt-1 mb-6">
+              Photos you add when you register your sample appear here, listed by sample number.
+            </p>
+            <p className="text-sm font-outfit font-bold text-navy mb-3">
+              Sample {reportMeta.sampleId}
+              <span className="font-sans font-normal text-gray-500"> — Whole Filter Test · Hallway return</span>
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {samplePhotos.map((p) => (
+                <figure key={p.src}>
+                  <Image
+                    src={p.src}
+                    alt={p.caption}
+                    width={1200}
+                    height={900}
+                    sizes="(min-width: 640px) 260px, 100vw"
+                    className="w-full h-auto rounded-xl border border-gray-200 bg-gray-50"
+                  />
+                  <figcaption className="text-xs text-gray-600 mt-2 leading-snug">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -146,6 +146,10 @@ const faqs = [
     a: "Because we operate accredited labs on both sides of the border. No middlemen, no currency markups. $99 is $99 wherever you are.",
   },
   {
+    q: "Can I add photos to my report?",
+    a: "Yes, and it's optional. When you register your sample, you can add up to 5 photos: the filter as you pulled it, the vent it came from, its label, or anything else you noticed. Snap them with your phone. They appear on a Sample Photos page at the end of your report, under your sample number.",
+  },
+  {
     q: "What if my results show a problem?",
     a: "Your report includes actionable next steps written in plain language. We're not remediation contractors, so we have no incentive to scare you. Just honest data and honest guidance.",
   },
@@ -273,6 +277,65 @@ export default function HomePage() {
                 <p className="text-sm text-gray-400 italic">{sub}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 3b. YOUR PHOTOS IN YOUR REPORT (NEW) ───── */}
+      <section className="py-20 lg:py-28 bg-white overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="inline-block text-xs font-outfit font-bold uppercase tracking-wider bg-cyan/15 text-navy px-3 py-1 rounded-full border border-cyan/40 mb-5">New</span>
+            <h2 className="text-3xl lg:text-5xl font-outfit mb-5">
+              Snap It. <span className="text-coral">We&apos;ll Put It In Your Report.</span>
+            </h2>
+            <p className="text-lg text-gray-500 leading-relaxed mb-6">
+              When you register your sample, you can add photos right from your phone. They show up on their own page at the end of your report, matched to your sample number. Totally optional, totally useful.
+            </p>
+            <ul className="space-y-3 mb-8">
+              {[
+                ["Remember what you sent.", "Months from now, you'll know exactly which filter, and which vent, the results came from."],
+                ["See the results in context.", "A dusty filter or a grimy return vent right next to your numbers makes the report click."],
+                ["Share it with anyone.", "Landlord, HVAC tech, home inspector: they see the results and the scene, no house call needed."],
+                ["Track your progress.", "Test again after a filter change or a cleanup and compare, photo to photo."],
+              ].map(([title, body]) => (
+                <li key={title} className="flex gap-3">
+                  <span className="mt-1 w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <span className="text-gray-600"><strong className="text-navy">{title}</strong> {body}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/sample-report#sample-photos" className="inline-block font-outfit font-bold text-navy border-2 border-navy px-6 py-3 rounded-xl hover:bg-navy hover:text-white transition-colors">
+              See it in a sample report
+            </Link>
+          </div>
+
+          {/* A miniature of the report's Sample Photos page */}
+          <div className="relative">
+            <div className="absolute -inset-4 bg-cyan/10 rounded-3xl rotate-2" aria-hidden="true" />
+            <div className="relative bg-white rounded-2xl shadow-xl border border-gray-200 p-6">
+              <p className="text-[11px] font-outfit font-semibold text-gray-400 uppercase tracking-widest">Supplemental Page</p>
+              <p className="text-lg font-outfit font-bold text-navy">Sample Photos</p>
+              <p className="text-xs text-gray-500 mt-1 mb-4">Sample TYW-20260602-0X4R — Whole Filter Test</p>
+              <div className="grid grid-cols-2 gap-3">
+                <figure className="col-span-2">
+                  <Image src="/images/sample-photos/filter-as-pulled.jpg" alt="A used HVAC filter, dusty in the center" width={1200} height={900} sizes="(min-width: 1024px) 480px, 90vw" className="w-full h-auto rounded-lg border border-gray-200" />
+                  <figcaption className="text-xs text-gray-600 mt-1.5">Filter as pulled</figcaption>
+                </figure>
+                <figure>
+                  <Image src="/images/sample-photos/return-vent.jpg" alt="The hallway return vent where the filter was installed" width={1200} height={900} sizes="(min-width: 1024px) 230px, 45vw" className="w-full h-auto rounded-lg border border-gray-200" />
+                  <figcaption className="text-xs text-gray-600 mt-1.5">Hallway return vent</figcaption>
+                </figure>
+                <figure>
+                  <Image src="/images/sample-photos/filter-label.jpg" alt="The filter's label showing its size and install date" width={1200} height={900} sizes="(min-width: 1024px) 230px, 45vw" className="w-full h-auto rounded-lg border border-gray-200" />
+                  <figcaption className="text-xs text-gray-600 mt-1.5">Filter label and install date</figcaption>
+                </figure>
+              </div>
+            </div>
           </div>
         </div>
       </section>
